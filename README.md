@@ -104,3 +104,11 @@ showOnHome: true
 ## 致谢与许可
 
 本项目基于 [Sat Naing 的 AstroPaper](https://github.com/satnaing/astro-paper) 改造，保留原项目 [MIT License](LICENSE)。Noto Serif SC 的许可单独存放在 `public/fonts/OFL-NotoSerifSC.txt`。
+
+## 线上构建
+
+`main` 分支推送至 GitHub 后，由 Cloudflare Pages 的 `coolbatblog` 项目自动执行 `npm run build` 并发布 `dist`。使用 Node.js 22。通过 Pages 部署记录核对提交和正式域名，根域为 `coolbat.xyz`，`www` 由 `public/_redirects` 保留路径跳转。旧 Vercel 项目的自动部署在 `vercel.json` 中关闭。
+
+## 中文互动演示
+
+`/posts/x-growth/` 沿用文章集合的日期、标题、来源与站内入口，正文由 `src/layouts/XGrowth.astro` 和 `src/data/x-growth.json` 渲染。曲线取自原作者公开 SVG 的纵坐标，单位为原图坐标的十分之一。可使用方向键、触摸滑动或目录翻页，禁用脚本时展示连续全文。
