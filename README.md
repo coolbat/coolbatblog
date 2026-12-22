@@ -107,7 +107,7 @@ showOnHome: true
 
 ## 线上构建
 
-`main` 分支推送至 GitHub 后，由 Cloudflare Pages 的 `coolbatblog` 项目自动执行 `npm run build` 并发布 `dist`。使用 Node.js 22。通过 Pages 部署记录核对提交和正式域名，根域为 `coolbat.xyz`，`www` 由 `public/_redirects` 保留路径跳转。旧 Vercel 项目的自动部署在 `vercel.json` 中关闭。
+`main` 分支推送至 GitHub 后，由 Cloudflare Pages 的 `coolbatblog` 项目自动执行 `npm run build` 并发布 `dist`。使用 Node.js 22。通过 Pages 部署记录核对提交和正式域名，根域为 `coolbat.xyz`。Cloudflare 的单一重定向规则将 `www.coolbat.xyz` 以 301 跳转至 `https://coolbat.xyz`，保留路径和查询参数。旧 Vercel 项目的自动部署在 `vercel.json` 中关闭。
 
 ## 中文互动演示
 
