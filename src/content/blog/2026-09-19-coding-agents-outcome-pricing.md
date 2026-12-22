@@ -2,7 +2,8 @@
 title: "译文｜Coding Agent 通常无法按结果收费，但我们做到了"
 author: Tony Chan
 pubDatetime: 2026-09-19T08:37:40+08:00
-slug: coding-agents-outcome-pricingeatured: false
+slug: coding-agents-outcome-pricing
+featured: false
 showOnHome: true
 draft: false
 tags:
