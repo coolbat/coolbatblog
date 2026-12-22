@@ -1,0 +1,519 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Layout from "@layouts/Layout.astro";
+import data from "@data/x-growth.json";
+import { SITE } from "@config";
+import "@styles/x-growth.css";
+
+interface Props {
+  post: CollectionEntry<"blog">;
+}
+const { post } = Astro.props;
+const { title, author, pubDatetime, description } = post.data;
+const { Content } = await post.render();
+const labels = [
+  "封面",
+  "年度数据",
+  "粉丝增长曲线",
+  "七个增长节点",
+  "热门帖子 1–5",
+  "热门帖子 6–10",
+  "少数帖子的贡献",
+  "每月发布频率",
+  "内容类型",
+  "媒介与篇幅",
+  "打动读者的写法",
+  "一场派对",
+  "八个做法",
+  "制作年度回顾",
+];
+const { events, posts, rank, months, gains, prompt } = data;
+const xLink = (n: number) =>
+  posts[n].id ? "https://x.com/zarazhangrui/status/" + posts[n].id : undefined;
+const ord = (n: number) => String(n).padStart(2, "0");
+const metrics = ["浏览量", "新增粉丝", "收藏", "点赞"];
+// Preserve the original SVG's sampled y coordinates, in tenths of a unit.
+const curve = data.curve.split(" ").map(Number);
+const points = curve.map((v, i) => [i * 3, v / 10]);
+const trace = points.map(pair => pair.join(",")).join(" ");
+const markers = [8, 37, 41, 95, 115, 191, 308];
+const formatGroups = [
+  {
+    heading: "每条帖子的浏览量",
+    labels: [
+      "长文章",
+      "阅读清单",
+      "我做的作品",
+      "观点和观察",
+      "一句话短帖",
+      "向大家提问",
+    ],
+    values: [45000, 26000, 21000, 19000, 6000, 6000],
+  },
+  {
+    heading: "每次点赞对应的收藏数",
+    labels: [
+      "向大家提问",
+      "长文章",
+      "我做的作品",
+      "一句话短帖",
+      "阅读清单",
+      "观点和观察",
+    ],
+    values: [1.77, 1.51, 1.06, 0.65, 0.64, 0.61],
+  },
+  {
+    heading: "按媒介看浏览量",
+    labels: ["视频", "图片", "纯文字"],
+    values: [21000, 17000, 13000],
+  },
+  {
+    heading: "按篇幅看浏览量",
+    labels: ["200 个字符以上", "80 至 200 个字符", "少于 80 个字符"],
+    values: [22000, 19000, 6800],
+  },
+];
+const examples = [
+  { heading: "复制就能用", post: 5, result: "1.02 万次收藏" },
+  { heading: "直接演示", post: 3, result: "涨粉 1,088 人" },
+  { heading: "说出大家的感受", post: 10, result: "1.26 万次点赞" },
+  { heading: "简短有力", post: 1, result: "700 万次浏览" },
+];
+const tips = [
+  ["调好信息流", "屏蔽低质内容。看看你欣赏的人都关注谁，也去关注他们。"],
+  ["像聊天一样回复", "说点真心话。别让机器人替你回复。"],
+  ["每天发三条", "让发帖成为习惯，不用把每条帖子都当成一个大项目。"],
+  ["一半用来回应", "回复别人，引用转发，或谈谈你对新闻的看法。"],
+  ["公开分享开发过程", "引用相关帖子，@ 创始人，给大家演示你的作品。"],
+  ["像发消息一样写", "保留原本的口吻，先找到自己的表达方式。"],
+  ["写你觉得平常的事", "别人总来问你的问题、你刚刚随口说的话，都是素材。"],
+  ["露个脸", "录一段简单的视频，让大家看到你本人。"],
+];
+---
+
+<Layout
+  title={title + " | " + SITE.title}
+  {author}
+  {description}
+  {pubDatetime}
+  ogImage={new URL("/x-growth.png", SITE.website).href}
+>
+  <x-growth>
+    <header class="xbar">
+      <a class="mark" href="/">coolbat.xyz</a><a class="return" href="/posts/"
+        >写作</a
+      >
+      <div class="tools">
+        <details class="index">
+          <summary><span aria-hidden="true">☰</span> 目录</summary>
+          <nav aria-label="演示目录">
+            {
+              labels.map((s, i) => (
+                <a href={"#p" + (i + 1)}>
+                  <b>{ord(i + 1)}</b>
+                  {s}
+                </a>
+              ))
+            }
+          </nav>
+        </details>
+        <button class="toggle" type="button" hidden>连续阅读</button>
+        <button
+          type="button"
+          class="fullscreen"
+          title="全屏"
+          aria-label="全屏"
+          hidden
+          ><svg
+            data-illustration
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            aria-hidden="true"
+            ><path
+              d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"></path></svg
+          ></button
+        >
+      </div>
+    </header>
+    <main id="main-content" tabindex="-1">
+      <section id="p1" class="ice cover">
+        <div class="bubbles" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </div>
+        <div class="cover-top">
+          <p class="kicker">ZARA ZHANG / 中文译本</p>
+          <h1>这一年，我是怎么<br />在 X 上涨粉的？</h1>
+          <p class="byline">
+            <a href="https://x.com/zarazhangrui">@zarazhangrui</a><span
+              >2025.12 — 2026.12</span
+            >
+          </p>
+        </div>
+        <div class="hero-count" aria-label="粉丝从 2.45 万增长至 9.88 万">
+          <b>2.45<small>万</small></b><svg
+            data-illustration
+            width="70"
+            height="70"
+            viewBox="0 0 70 70"
+            aria-hidden="true"
+            ><path
+              d="M9 61L57 13M9 13H57V61"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="13"></path></svg
+          ><strong>9.88<small>万</small></strong>
+        </div>
+        <div class="sources"><Content /></div>
+      </section>
+      <section id="p2" class="blue">
+        <h2>过去一年，我在 X 上发了</h2>
+        <div class="summary-stat">
+          <strong class="giant">688<small> 条帖子</small></strong>
+          <dl>
+            {
+              [
+                ["4,180 万", "全年总浏览量"],
+                ["1.9 条", "日均发帖数"],
+                ["6.07 万", "平均每条浏览量"],
+              ].map(([v, t]) => (
+                <div>
+                  <>
+                    <dt>{t}</dt>
+                    <dd>{v}</dd>
+                  </>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+        <div class="clippings">
+          {
+            [9, 5, 2, 1].map(n => (
+              <a href={xLink(n)}>
+                <>
+                  <span>{posts[n].name}</span>
+                  <b>{rank[0][n - 1].value}次浏览 ↗</b>
+                </>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+      <section id="p3" class="paper">
+        <h2>一年里，我的粉丝增加了 7.4 万多</h2>
+        <p class="lead">24,478 → 98,604</p>
+        <figure class="curve">
+          <svg
+            data-illustration
+            viewBox="-25 -58 1140 505"
+            role="img"
+            aria-label="全年粉丝增长曲线。七个转折点对应下一页的案例。"
+          >
+            {
+              [0, 125, 250, 375].map(y => (
+                <path
+                  d={"M0 " + y + "H1092"}
+                  stroke="currentColor"
+                  opacity=".19"
+                />
+              ))
+            }
+            <polygon points={"0,402 " + trace + " 1092,402"} fill="#9deced"
+            ></polygon>
+            <polyline
+              points={trace}
+              fill="none"
+              stroke="#cd1653"
+              stroke-width="5"
+              stroke-linejoin="round"></polyline>
+            {
+              markers.map((pt, i) => {
+                const [x, y] = points[pt];
+                const dx = [1, -14, 20, 0, 0, 0, 0][i];
+                const dy = i === 2 ? -119 : -60;
+                return (
+                  <a href={"#moment-" + (i + 1)} aria-label={events[i].title}>
+                    <title>{events[i].title}</title>
+                    <path
+                      d={"M" + x + " " + y + "l" + dx + " " + dy}
+                      stroke="#155594"
+                      stroke-width="3"
+                    />
+                    <circle cx={x + dx} cy={y + dy} r="24" fill="#155594" />
+                    <text
+                      x={x + dx}
+                      y={y + dy + 10}
+                      text-anchor="middle"
+                      fill="#fff8e8"
+                      font-size="31"
+                      font-weight="800"
+                    >
+                      {i + 1}
+                    </text>
+                  </a>
+                );
+              })
+            }
+            {
+              [1, 3, 5, 7, 9, 11].map((m, i) => (
+                <text
+                  x={35 + i * 182}
+                  y="442"
+                  fill="currentColor"
+                  font-size="32"
+                >
+                  {m} 月
+                </text>
+              ))
+            }
+          </svg>
+          <figcaption>
+            点曲线上的编号查看对应案例。封面与曲线的终点数字不同，均沿用原稿。
+          </figcaption>
+        </figure>
+      </section>
+      <section id="p4" class="yellow">
+        <h2>让增长曲线跃升的七个时刻</h2>
+        <ol class="moments">
+          {
+            events.map((e, i) => (
+              <li id={"moment-" + (i + 1)}>
+                <a href={xLink(e.post)}>
+                  <>
+                    <span class="index-no">{i + 1}</span>
+                    <time>{e.date}</time>
+                    <strong>{e.title}</strong>
+                    <b>{e.result}</b>
+                    <small>{e.detail} ↗</small>
+                  </>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="note">
+          单日涨粉包含当天所有来源。单帖涨粉只统计这条帖子直接带来的关注。
+        </p>
+      </section>
+      {
+        [0, 5].map((from, page) => (
+          <section
+            id={"p" + (page + 5)}
+            class={page ? "blue ranking" : "rose ranking"}
+          >
+            <h2>
+              热门帖子{" "}
+              <small>
+                第 {from + 1} 至 {from + 5} 名
+              </small>
+            </h2>
+            <div class="metric-switch" hidden>
+              {metrics.map((m, i) => (
+                <button type="button" data-metric={i} aria-pressed={i === 0}>
+                  {m}
+                </button>
+              ))}
+            </div>
+            {rank.map((col, k) => (
+              <div class="board">
+                <h3>按{metrics[k]}排名</h3>
+                <ol start={from + 1}>
+                  {col.slice(from, from + 5).map(({ post: n, value }, i) => (
+                    <li>
+                      <span class="place">{ord(from + i + 1)}</span>
+                      <div>
+                        {xLink(n) ? (
+                          <a href={xLink(n)}>{posts[n].text} ↗</a>
+                        ) : (
+                          posts[n].text
+                        )}
+                      </div>
+                      <b>{value}</b>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ))}
+            <p class="note">按原稿的榜单取约数，单帖的详细数据可能略有差异。</p>
+          </section>
+        ))
+      }
+      <section id="p7" class="green">
+        <h2>少数帖子带来了大部分新粉丝</h2>
+        <div class="split">
+          <div>
+            <strong class="giant">61%</strong><p class="lead">
+              通过帖子关注我的人里，有 61% 来自表现最好的 34 条。
+            </p>
+          </div>
+          <div class="share">
+            {
+              [
+                [34, 61],
+                [654, 39],
+              ].map(([count, v], i) => (
+                <div>
+                  <>
+                    <p>
+                      {i ? "其余" : "前"} {count} 条 <b>{v}%</b>
+                    </p>
+                    <div class="meter">
+                      <i style={"width:" + v + "%"} />
+                    </div>
+                  </>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+        <p class="lead">
+          平均每 12 条就有 1 条浏览量超过 10 万，全年有 4 条超过 100 万。
+        </p>
+      </section>
+      <section id="p8" class="ice">
+        <h2>几乎每天都发帖</h2>
+        <p class="lead">平均每天 1.9 条</p>
+        <div class="monthchart">
+          {
+            months.map((v, i) => (
+              <div>
+                <>
+                  <span>{v}</span>
+                  <i style={"--size:" + v / 72} />
+                  <b>{((i + 11) % 12) + 1}月</b>
+                  <small>+{gains[i].toLocaleString("en-US")}</small>
+                </>
+              </div>
+            ))
+          }
+        </div>
+        <p class="note">
+          2025 年 12 月至 2026 年 12
+          月。蓝柱表示发帖数，带加号的数字是当月新增粉丝数。
+        </p>
+      </section>
+      {
+        ["有用的长文，传得最广", "发视频、图片还是纯文字？"].map((h, i) => (
+          <section id={"p" + (9 + i)} class={i ? "yellow" : "blue"}>
+            <h2>{h}</h2>
+            <p class="lead">
+              {i
+                ? "按媒介与篇幅，比较每条帖子的典型浏览量。"
+                : "有用的帖子也更容易被收藏。"}
+            </p>
+            <div class="split">
+              {formatGroups.slice(i * 2, i * 2 + 2).map(group => (
+                <div class="bars">
+                  <h3>{group.heading}</h3>
+                  {group.labels.map((lab, j) => (
+                    <div>
+                      <span>{lab}</span>
+                      <div class="meter">
+                        <i
+                          style={
+                            "width:" +
+                            (100 * group.values[j]) / group.values[0] +
+                            "%"
+                          }
+                        />
+                      </div>
+                      <b>{group.values[j].toLocaleString("en-US")}</b>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </section>
+        ))
+      }
+      <section id="p11" class="paper">
+        <h2>什么样的帖子能打动人？</h2>
+        <div class="examples">
+          {
+            examples.map(e => (
+              <a href={xLink(e.post)}>
+                <>
+                  <h3>{e.heading}</h3>
+                  <p>{posts[e.post].text}</p>
+                  <b>{e.result} ↗</b>
+                </>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+      <section id="p12" class="rose party">
+        <div class="chat" aria-hidden="true"><i></i><i></i></div>
+        <h2>X 是一场派对，<br /><em>不是演讲的舞台。</em></h2>
+        <p class="lead">
+          找到合得来的人，听听他们正在聊什么，<br />然后加入他们。
+        </p>
+      </section>
+      <section id="p13" class="green">
+        <h2>我在 X 上的八个做法</h2>
+        <ol class="tips">
+          {
+            tips.map(([t, d], i) => (
+              <li>
+                <>
+                  <b>{ord(i + 1)}</b>
+                  <h3>{t}</h3>
+                  <p>{d}</p>
+                </>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+      <section id="p14" class="ice end">
+        <div class="split">
+          <div>
+            <h2>享受这场派对，<br />做你自己。</h2><p class="byline">
+              <a href="https://x.com/zarazhangrui">Zara Zhang ↗</a>
+            </p>
+          </div>
+          <div class="prompt">
+            <h3>做一份自己的年度回顾</h3>
+            <ol>
+              <li>打开 X 创作者工作室的「数据分析」。原稿注明需 X Premium。</li>
+              <li>分别从「账号概览」和「内容」下载过去一年的数据表。</li>
+              <li>
+                把两张表和下方提示词一起发给 <a href="https://www.pomelo.app/"
+                  >Pomelo ↗</a
+                >，替换方括号里的链接。
+              </li>
+            </ol>
+            <blockquote>{prompt}</blockquote>
+            <button class="copy" type="button" hidden>复制提示词</button><span
+              class="feedback"
+              role="status"></span>
+          </div>
+        </div>
+        <div class="sources"><Content /></div>
+      </section>
+    </main>
+    <nav class="paging" aria-label="翻页" hidden>
+      <button type="button" class="prev" aria-label="上一页">←</button>
+      <div class="segments">
+        {
+          labels.map((l, i) => (
+            <a
+              href={"#p" + (i + 1)}
+              aria-label={ord(i + 1) + " " + l}
+              title={l}
+            />
+          ))
+        }
+      </div>
+      <span class="counter" aria-live="polite">01 / 14</span>
+      <button type="button" class="next" aria-label="下一页">下一页 →</button>
+    </nav>
+  </x-growth>
+</Layout>
+<script>
+  import "../scripts/x-growth";
+</script>
