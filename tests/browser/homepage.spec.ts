@@ -41,7 +41,7 @@ test("homepage has real content, readable HTML and a working share image", async
   await expect(page.locator(".project-card .work-detail a")).toHaveCount(3);
   await expect(page.locator(".writing-list li").first()).toBeVisible();
   await expect(page.locator(".hero-sky .star-label")).toHaveText("土星");
-  await page.getByRole("button", { name: "下一颗行星" }).click();
+  await page.getByRole("button", { name: "下一颗行星", exact: true }).click();
   await expect(page.locator(".hero-sky .star-label")).toHaveText("木星");
   await page.getByRole("button", { name: "上一颗行星" }).click();
   await expect(page.locator(".hero-sky .star-label")).toHaveText("土星");
@@ -144,6 +144,25 @@ test("keyboard skip and primary anchor move focus to their content", async ({
   await page.getByRole("link", { name: "探索我的作品", exact: true }).click();
   await expect(page).toHaveURL(/#featured-works$/);
   await expect(page.locator("#featured-works")).toBeFocused();
+});
+
+test("panorama keeps its exit visible and returns focus to the opener", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const open = page.getByRole("button", { name: "全景观星" });
+  await open.click();
+  const view = page.getByRole("dialog", { name: "全景观星" });
+  await expect(view.getByRole("button", { name: "退出全景" })).toBeInViewport({
+    ratio: 1,
+  });
+  await page.keyboard.press("ArrowRight");
+  await expect(view.locator(".star-label")).toHaveText("木星");
+  await page.keyboard.press("Escape");
+  await expect(view).toHaveCount(0);
+  await expect(open).toBeFocused();
+  await page.getByRole("link", { name: "探索我的作品" }).click();
+  await expect(page.locator(".home-hero")).not.toHaveAttribute("data-running");
 });
 
 test("motion can be paused and reduced-motion changes are respected", async ({

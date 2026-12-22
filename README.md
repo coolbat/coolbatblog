@@ -88,7 +88,8 @@ showOnHome: true
 - `public/home/`：星空和三颗行星为离线渲染的 WebP 插画，太阳光照、轨道和大小为艺术示意。另有三个项目的 SVG 插画和保留的旧版山水图。
 - `public/projects/`：真实项目封面。
 - `public/fonts/`：本地 Noto Serif SC 字体子集和 OFL 许可。WOFF2 用于浏览器，TTF 用于构建分享图。
-- `src/components/home/Hero.astro` 负责行星切换。首次打开只显示土星，按需加载木星和海王星。星光支持暂停和系统减少动态效果设置。
+- `src/components/home/Hero.astro` 与 `src/scripts/sky/` 负责首屏。WebGL 2 绘制自转的行星与星环，Canvas 2D 绘制流星和卫星。缺少 WebGL 2 时改用 WebP 行星插画。
+- 默认从土星出发，自动经过木星和海王星。拖动或手动切换行星会停止自动切换。全景观星时，左右方向键切换行星，Esc 退出。支持手动暂停与系统减少动态效果设置，离开首屏或切到后台时停止逐帧绘制。
 - `src/components/home/CurrentOrbit.astro` 从观星台静态数据读取北斗七星的星点和连线。进入 `/observatory/` 才加载交互星图。
 - `src/utils/og-templates/site.tsx`：使用本地字体生成 `/og.png`。
 
