@@ -1,6 +1,6 @@
 # Coolbat · 观星造物
 
-[Coolbat](https://coolbat.xyz/) 的个人主页与博客。基于 Astro 4、Tailwind CSS 3 和 Markdown，首页以山水、星盘与作品展示为主，文章页保留适合阅读的窄栏。
+[Coolbat](https://coolbat.xyz/) 的个人主页与博客。基于 Astro 4、Tailwind CSS 3 和 Markdown，首页展示行星插画、精选作品、最近写作和观星台，文章页保留适合阅读的窄栏。
 
 ## 本地开发
 
@@ -51,17 +51,17 @@ GitHub 和 X 联系方式在 `src/config.ts` 统一维护，`ContactLinks.astro`
 
 | 内容                       | 文件                   |
 | -------------------------- | ---------------------- |
-| 自我介绍、当前方向         | `src/data/home.ts`     |
+| 自我介绍、行星顺序         | `src/data/home.ts`     |
 | 项目名称、链接、封面、标签 | `src/data/projects.ts` |
 | 站点标题、描述、社交链接   | `src/config.ts`        |
 | 首页布局与动效             | `src/styles/home.css`  |
 | 全站主题与字体             | `src/styles/base.css`  |
 
-首页只展示 `featured: true` 的项目，按 `order` 升序排列，最多四个。项目不足四个时自动调整网格。项目状态与近况更新日期为可选项，仅填写真实信息。
+首页只展示 `featured: true` 的项目，按 `order` 升序排列，最多四个。项目不足四个时自动调整网格。
 
-首页精选依次为 AniDiagram、HeroCards、PhraseSketch 和 Awesome DSH Plugins；原 Coolbat Blog 保留在全部作品中，共五个项目。PhraseSketch 当前为私有仓库，卡片标明访问限制，仓库链接需要相应权限。
+首页精选依次为 AniDiagram、HeroCards、PhraseSketch 和 Awesome DSH Plugins。Coolbat Blog 保留在全部作品中。公开项目可配置 `demo` 供访客体验，另有 GitHub 入口。PhraseSketch 标记为私有仓库，首页仅链接本站已有的预览图。
 
-项目封面来自各仓库的实际 README 头图。带文字的横幅使用 `imageFit: "contain"` 完整展示，避免手机端裁切标题。`visibility: "private"` 控制私有仓库标识；以后仓库公开时同步更新该字段。
+首页可在 `homeCover` 中指定独立插画。作品列表继续使用 `image` 中的原项目封面。通过 `visibility: "private"` 标识私有仓库。
 
 ## 发布文章
 
@@ -81,17 +81,18 @@ showOnHome: true
 
 草稿完成后再设置 `draft: false`。`showOnHome` 默认 true，仅控制首页展示，不修改文章地址或其他文章列表。首页按发布日期排序，以上海时区显示日期；其他列表延续原来的更新时间排序。既有的定时发布规则含 15 分钟余量，开发模式允许预览未来文章。
 
-原 AstroPaper 示例文章设为 `showOnHome: false`，旧地址、搜索和 RSS 入口仍保留。没有真实首页文章时显示写作预告。
+原 AstroPaper 示例文章设为 `showOnHome: false`，旧地址、搜索和 RSS 入口仍保留。没有可展示的文章时显示 RSS 入口。
 
 ## 视觉资源
 
-- `public/home/`：生成的山水图及手机裁切。
+- `public/home/`：星空和三颗行星为离线渲染的 WebP 插画，太阳光照、轨道和大小为艺术示意。另有三个项目的 SVG 插画和保留的旧版山水图。
 - `public/projects/`：真实项目封面。
 - `public/fonts/`：本地 Noto Serif SC 字体子集和 OFL 许可。WOFF2 用于浏览器，TTF 用于构建分享图。
-- `src/components/home/StarMap.astro`：确定性 SVG 星图，标签与星点共同缩放。
+- `src/components/home/Hero.astro` 负责行星切换。首次打开只显示土星，按需加载木星和海王星。星光支持暂停和系统减少动态效果设置。
+- `src/components/home/CurrentOrbit.astro` 从观星台静态数据读取北斗七星的星点和连线。进入 `/observatory/` 才加载交互星图。
 - `src/utils/og-templates/site.tsx`：使用本地字体生成 `/og.png`。
 
-标题字体子集覆盖当前固定文案，其他字符使用字体栈回退。改动固定标题后应同步检查字形。素材来源与生成提示词见 [资源记录](docs/homepage-assets.md)。
+标题字体子集覆盖当前固定文案，其他字符使用字体栈回退。改动固定标题后应同步检查字形。旧版素材来源与生成提示词见 [资源记录](docs/homepage-assets.md)。
 
 默认暗色，手动主题选择跨页保持。持续星光可暂停，并遵循系统的减少动态效果设置。
 

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480 224" fill="none">
+  <defs>
+    <radialGradient id="sky"><stop stop-color="#563985"/><stop offset="1" stop-color="#19152f"/></radialGradient>
+    <linearGradient id="glass" x2=".85" y2="1"><stop stop-color="#e9d8ff"/><stop offset=".4" stop-color="#be97ff"/><stop offset="1" stop-color="#8255ea"/></linearGradient>
+    <linearGradient id="lit" x2=".33" y2=".94"><stop stop-color="#a777ee"/><stop offset="1" stop-color="#473e96"/></linearGradient>
+    <linearGradient id="shadow" x2="1" y2="0"><stop stop-color="#543d99"/><stop offset=".6" stop-color="#342161"/><stop offset="1" stop-color="#593488"/></linearGradient>
+    <pattern id="net" width="90" height="48" patternUnits="userSpaceOnUse"><path d="M0 24 45 0 90 24 45 48Z" stroke="#ba9ff7" opacity=".29"/><circle cx="45" r="3" fill="#e5baff" opacity=".47"/></pattern>
+    <g id="cube" stroke-linejoin="round" stroke="#d7befc" stroke-width="1.2">
+      <path d="M-37 0 0 20V63L-37 43Z" fill="url(#lit)"/>
+      <path d="M37 0 0 20V63L37 43Z" fill="url(#shadow)"/>
+      <path d="M-37 0 0-20 37 0 0 20Z" fill="url(#glass)"/>
+      <path d="M-36 5 0 25 36 5 M-36 40 0 60 36 40" opacity=".32"/>
+    </g>
+    <g id="spark" fill="#efdbff"><path d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10"/></g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h480v224H0z"/><path fill="url(#net)" d="M0 0h480v224H0z"/>
+  <ellipse cx="237" cy="117" rx="196" ry="54" stroke="#d1bafa" stroke-width="1.2" opacity=".63" transform="rotate(-15 237 117)"/>
+  <use xlink:href="#cube" x="240" y="78"/><use xlink:href="#cube" x="194" y="104"/><use xlink:href="#cube" x="286" y="104"/><use xlink:href="#cube" x="240" y="131"/>
+  <use xlink:href="#cube" x="240" y="32"/>
+  <path d="M226 32 240 25 254 32 240 40Z" fill="#fff4fb"/>
+  <use xlink:href="#cube" transform="translate(103 84) scale(.41)"/><use xlink:href="#cube" transform="translate(384 103) scale(.45)"/>
+  <use xlink:href="#spark" x="129" y="159"/><use xlink:href="#spark" x="325" y="46"/><use xlink:href="#spark" x="202" y="38"/>
+</svg>

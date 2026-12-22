@@ -14,15 +14,16 @@ const projects = getFeaturedProjects(PROJECTS);
 const posts = getLatestWriting(await getCollection("blog"));
 ---
 
-<Layout presentation="showcase" scrollSmooth>
-  <Header wide />
+<Layout
+  presentation="showcase"
+  scrollSmooth
+  description="我是 Coolbat，独立开发者、天文爱好者。在这里看我的 AI 工具、交互实验和小游戏，读技术与物理译文，或去观星台探索四季星空。"
+>
+  <Header wide home />
   <main id="main-content" tabindex="-1" class="home-shell">
     <Hero />
     <FeaturedWorks {projects} />
-    <div class="home-journal"><CurrentOrbit /><LatestWriting {posts} /></div>
+    <div class="home-journal"><LatestWriting {posts} /><CurrentOrbit /></div>
   </main>
   <Footer wide />
 </Layout>
-<script>
-  import "../scripts/portal";
-</script>

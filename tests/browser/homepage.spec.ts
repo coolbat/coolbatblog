@@ -30,15 +30,21 @@ test("homepage has real content, readable HTML and a working share image", async
       .locator(".project-card > a")
       .evaluateAll(links => links.map(link => link.getAttribute("href")))
   ).toEqual([
-    "https://github.com/coolbat/anidiagram",
-    "https://github.com/coolbat/herocards",
-    "https://github.com/coolbat/PhraseSketch",
-    "https://github.com/coolbat/awesome-dsh-plugins",
+    "https://coolbat.github.io/anidiagram/gallery/",
+    "https://coolbat.github.io/herocards/",
+    "/projects/phrase-sketch.webp",
+    "https://dshplugin.net/",
   ]);
   await expect(
     page.locator(".project-card").filter({ hasText: "PhraseSketch" })
   ).toContainText("私有仓库");
-  await expect(page.getByText("思考，还在路上。")).toBeVisible();
+  await expect(page.locator(".project-card .work-detail a")).toHaveCount(3);
+  await expect(page.locator(".writing-list li").first()).toBeVisible();
+  await expect(page.locator(".hero-sky .star-label")).toHaveText("土星");
+  await page.getByRole("button", { name: "下一颗行星" }).click();
+  await expect(page.locator(".hero-sky .star-label")).toHaveText("木星");
+  await page.getByRole("button", { name: "上一颗行星" }).click();
+  await expect(page.locator(".hero-sky .star-label")).toHaveText("土星");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
     "https://coolbat.xyz/"
@@ -302,7 +308,7 @@ for (const width of [390, 768, 1440]) {
           return { x: r.x, y: r.y, right: r.right, width: r.width };
         })
       );
-      const expectedColumns = width < 768 ? 1 : width < 1280 ? 2 : count;
+      const expectedColumns = width < 768 ? 1 : width < 1160 ? 2 : count;
       expect(new Set(cards.map(card => Math.round(card.x))).size).toBe(
         expectedColumns
       );
@@ -319,35 +325,24 @@ for (const width of [390, 768, 1440]) {
   }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
-    // Exercise the populated layout without publishing placeholder articles.
-    await page.locator(".writing-empty").evaluate(empty => {
-      const list = document.createElement("ul");
-      list.className = "writing-list";
-      for (const title of [
-        "一个关于独立开发者如何探索人工智能与东方文化的很长很长的中文标题",
-        "A".repeat(100),
-      ]) {
-        const item = document.createElement("li");
-        item.innerHTML =
-          '<a href="/posts/"><div><h3></h3><p>用于验证长标题和日期排版的浏览器测试文案。</p></div><time datetime="2026-09-07">2026.09.07</time></a>';
-        item.querySelector("h3")!.textContent = title;
-        list.append(item);
-      }
-      empty.replaceWith(list);
+    await page.locator(".writing-list h3").evaluateAll(titles => {
+      titles[0].textContent =
+        "一个关于独立开发者如何探索人工智能与东方文化的很长很长的中文标题";
+      titles[1].textContent = "A".repeat(100);
     });
     for (const row of await page.locator(".writing-list a").all()) {
       const bounds = await row.evaluate(link => {
         const title = link.querySelector("h3")!.getBoundingClientRect();
         const date = link.querySelector("time")!.getBoundingClientRect();
         return {
-          title: { right: title.right, bottom: title.bottom },
-          date: { left: date.left, right: date.right, top: date.top },
+          title: { left: title.left, top: title.top },
+          date: { right: date.right, bottom: date.bottom },
         };
       });
       expect(bounds.date.right).toBeLessThanOrEqual(width);
-      if (width < 768)
-        expect(bounds.title.bottom).toBeLessThanOrEqual(bounds.date.top);
-      else expect(bounds.title.right).toBeLessThan(bounds.date.left);
+      if (width < 1100)
+        expect(bounds.date.bottom).toBeLessThanOrEqual(bounds.title.top);
+      else expect(bounds.date.right).toBeLessThan(bounds.title.left);
     }
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth)

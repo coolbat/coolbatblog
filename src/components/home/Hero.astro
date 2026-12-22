@@ -1,58 +1,212 @@
 ---
 import { HOME } from "../../data/home";
-import StarMap from "./StarMap.astro";
 import Icon from "../Icon.astro";
+const stars = [
+  [8, 23],
+  [26, 5],
+  [38, 76],
+  [49, 32],
+  [68, 93],
+  [90, 16],
+  [84, 69],
+  [97, 54],
+];
+const saturn = HOME.planets[0];
 ---
 
 <section class="home-hero" aria-labelledby="home-title">
-  <div class="hero-landscape" aria-hidden="true">
-    <picture
-      ><source
-        media="(max-width: 767px)"
-        srcset="/home/mountains-mobile.webp"
-      /><img
-        src="/home/mountains-desktop.webp"
-        width="1920"
-        height="713"
-        alt=""
-        fetchpriority="high"
-      /></picture
+  <picture class="night-field" aria-hidden="true">
+    <source media="(max-width: 767px)" srcset="/home/night-small.webp" />
+    <img
+      src="/home/night.webp"
+      alt=""
+      fetchpriority="high"
+      width="1680"
+      height="790"
+    />
+  </picture>
+  <div class="hero-stage">
+    <div class="glints" aria-hidden="true">
+      {
+        stars.map(([x, y], i) => (
+          <i
+            class="glowing-star"
+            style={`left:${x}%;top:${y}%;animation-delay:-${i * 1.7}s`}
+          />
+        ))
+      }
+    </div>
+    <div class="hero-copy">
+      <h1 id="home-title">
+        <span class="salute"
+          ><i aria-hidden="true"></i>你好，我是 <span lang="en">Coolbat</span
+          ></span
+        >
+        <span class="hero-name">观星造物</span>
+      </h1>
+      <p>{HOME.introduction}</p>
+      <div class="hero-links">
+        <a class="explore-button" href="#featured-works" data-explore
+          >探索我的作品<Icon name="arrow" /></a
+        >
+        <a
+          class="portal-star"
+          href="/observatory/"
+          data-astro-reload
+          aria-label="进入观星台"
+        >
+          <svg
+            data-illustration
+            viewBox="0 0 24 24"
+            width="21"
+            height="21"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path
+              d="m7.8 8.7 11.6-6 3 6.1-11.6 5.7zM8.5 10 2 13.3l1.6 3.1 6.4-3.3m1.7 1L7 22m5-8 5 8m-5-8v6M18.5 2l3.9 7.6"
+            ></path>
+          </svg>
+          进入观星台
+        </a>
+      </div>
+    </div>
+    <planet-view class="hero-sky" role="group" aria-label="行星插画">
+      <div class="planet-art">
+        <svg
+          data-illustration
+          class="orbits"
+          viewBox="0 0 800 480"
+          fill="none"
+          aria-hidden="true"
+        >
+          <g stroke="currentColor" stroke-width=".8">
+            <ellipse
+              cx="400"
+              cy="240"
+              rx="485"
+              ry="161"
+              transform="rotate(-21 400 240)"
+              opacity=".48"></ellipse>
+            <ellipse
+              cx="400"
+              cy="240"
+              rx="550"
+              ry="201"
+              transform="rotate(-21 400 240)"
+              stroke-dasharray="2 6"
+              opacity=".5"></ellipse>
+          </g>
+          <circle cx="155" cy="181" r="3" fill="currentColor"></circle>
+        </svg>
+        <img
+          class="planet-disc"
+          fetchpriority="high"
+          width="1280"
+          height="768"
+          alt=""
+          src="/home/saturn.webp"
+          srcset="/home/saturn-small.webp 800w, /home/saturn.webp 1280w"
+          sizes="(max-width: 767px) 100vw, (min-width: 1500px) 850px, 56vw"
+        />
+        <span class="satellite" aria-hidden="true"></span>
+      </div>
+      <div class="sky-key">
+        <div class="sky-label" aria-live="polite" aria-atomic="true">
+          <span class="planet-sign" aria-hidden="true">{saturn.icon}</span>
+          <span class="star-label">{saturn.name}</span>
+          <span class="latin" lang="en">{saturn.en}</span>
+        </div>
+        <div
+          class="sky-controls"
+          data-planets={JSON.stringify(HOME.planets)}
+          hidden
+        >
+          <button
+            type="button"
+            aria-label="上一颗行星"
+            title="上一颗行星"
+            data-step="-1"><Icon name="arrow" /></button
+          >
+          <button
+            type="button"
+            aria-label="下一颗行星"
+            title="下一颗行星"
+            data-step="1"><Icon name="arrow" /></button
+          >
+        </div>
+      </div>
+      <span class="sr-only" role="status"></span>
+    </planet-view>
+    <button
+      class="motion-button"
+      data-motion-toggle
+      aria-label="暂停星光"
+      aria-pressed="false"
+      type="button"
+      title="星光动效"
     >
-  </div>
-  <div class="hero-copy">
-    <p class="hero-eyebrow">
-      {HOME.hero.eyebrow}<br /><span>技术、人文，皆是同一片星空</span>
-    </p>
-    <h1 id="home-title">
-      <span lang="en">Coolbat</span><span class="title-dot"> · </span><span
-        class="title-chinese">观星造物</span
+      <Icon name="pause" /><Icon name="play" /><span
+        class="sr-only"
+        data-motion-label>暂停星光</span
       >
-    </h1>
-    <p class="hero-description">{HOME.hero.introduction}</p>
-    <p class="hero-english" lang="en">{HOME.hero.englishIntroduction}</p>
-    <a class="explore-button" href="#featured-works" data-explore
-      >探索我的作品<Icon name="arrow" /></a
-    >
+    </button>
   </div>
-  <div class="hero-sky"><StarMap /></div>
-  <div class="hero-poem" aria-hidden="true">
-    <div class="poem-lines">
-      <span>星汉灿烂</span><span>而我仍在路上</span>
-    </div><i>观星</i>
-  </div>
-  <div class="sky-caption" lang="en" aria-hidden="true">
-    Same stars<br />Different questions
-  </div>
-  <button
-    class="motion-button"
-    data-motion-toggle
-    aria-label="暂停星光"
-    aria-pressed="false"
-    type="button"
-    ><Icon name="pause" /><span data-motion-label>暂停星光</span></button
-  >
 </section>
 <script>
+  class PlanetView extends HTMLElement {
+    connectedCallback() {
+      const controls = this.querySelector<HTMLElement>(".sky-controls")!;
+      const planets: { name: string; en: string; icon: string }[] = JSON.parse(
+        controls.dataset.planets!
+      );
+      const image = this.querySelector<HTMLImageElement>(".planet-disc")!;
+      const status = this.querySelector<HTMLElement>('[role="status"]')!;
+      const original = image.srcset;
+      let index = 0;
+      let revision = 0;
+      controls.hidden = false;
+      controls.onclick = async event => {
+        const button = (event.target as Element).closest("button");
+        if (!button) return;
+        const id = ++revision;
+        index =
+          (index + Number(button.dataset.step) + planets.length) %
+          planets.length;
+        const planet = planets[index];
+        status.textContent = "";
+        const asset = new Image();
+        if (index === 0) {
+          asset.sizes = image.sizes;
+          asset.srcset = original;
+        }
+        asset.src = "/home/" + planet.en.toLowerCase() + ".webp";
+        try {
+          await asset.decode();
+          if (id !== revision || !this.isConnected) return;
+          image.srcset = asset.srcset;
+          image.src = asset.src;
+          this.querySelector(".star-label")!.textContent = planet.name;
+          this.querySelector(".latin")!.textContent = planet.en;
+          this.querySelector(".planet-sign")!.textContent = planet.icon;
+          if (document.documentElement.dataset.motionPaused === "false") {
+            image.animate([{ opacity: 0.55 }, { opacity: 1 }], {
+              duration: 320,
+            });
+          }
+        } catch {
+          if (id === revision)
+            status.textContent = "行星插画暂时无法加载，请稍后再试。";
+        }
+      };
+    }
+  }
+  if (!customElements.get("planet-view"))
+    customElements.define("planet-view", PlanetView);
   document.addEventListener("click", event => {
     if (
       !(event.target instanceof Element) ||

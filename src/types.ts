@@ -36,5 +36,7 @@ export type Project = {
   status?: "live" | "beta" | "archived";
   visibility?: "public" | "private";
   imagePosition?: string;
+  demo?: string;
+  homeCover?: string;
   imageFit?: "cover" | "contain";
 };

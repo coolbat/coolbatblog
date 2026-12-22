@@ -1,48 +1,39 @@
 ---
-import { HOME } from "../../data/home";
-import SectionHeading from "./SectionHeading.astro";
-import StarMap from "./StarMap.astro";
+import Icon from "../Icon.astro";
+import { CONSTELLATIONS } from "../../data/observatory/constellations";
+const dipper = CONSTELLATIONS.find(c => c.id === "ursa-major")!;
 ---
 
-<section class="home-section current-orbit" aria-labelledby="orbit-title">
-  <SectionHeading title="当前轨道" english="/ Now" id="orbit-title" />
-  <div class="orbit-content">
-    <div class="mini-map"><StarMap compact id="current-map" /></div>
-    <ol class="orbit-list">
+<aside class="sky-note" aria-labelledby="orbit-title">
+  <a href="/observatory/" data-astro-reload>
+    <svg data-illustration viewBox="0 0 340 128" aria-hidden="true">
+      <g
+        stroke="#cfe1fd"
+        stroke-opacity=".54"
+        stroke-dasharray="3 3"
+        fill="none"
+      >
+        {
+          dipper.lines.map(([a, b]) => (
+            <path
+              d={`M${dipper.stars[a].x * 2.5 + 122} ${dipper.stars[a].y * 2.35 + 75} L${dipper.stars[b].x * 2.5 + 122} ${dipper.stars[b].y * 2.35 + 75}`}
+            />
+          ))
+        }
+      </g>
       {
-        HOME.currentOrbit.items.map((item, index) => (
-          <li>
+        dipper.stars.map(s => (
+          <g transform={`translate(${s.x * 2.5 + 122} ${s.y * 2.35 + 75})`}>
             <>
-              <span class="orbit-number">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <div>
-                <>
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                </>
-              </div>
+              <circle r="6" fill="#9dcaff" opacity=".15" />
+              <circle r={s.mag > 2 ? 1.8 : 2.7} fill="#fff1cf" />
             </>
-          </li>
+          </g>
         ))
       }
-    </ol>
-  </div>
-  <div class="orbit-caption">
-    <span>不同的轨道，同一个方向</span><span
-      class="section-rule"
-      aria-hidden="true"></span><span lang="en"
-      >Exploring · Building · Learning</span
-    >
-  </div>
-  {
-    HOME.currentOrbit.updatedAt && (
-      <p class="orbit-updated">
-        更新于{" "}
-        <time datetime={HOME.currentOrbit.updatedAt}>
-          {HOME.currentOrbit.updatedAt}
-        </time>
-      </p>
-    )
-  }
-</section>
+    </svg>
+    <h2 id="orbit-title">我的观星台</h2>
+    <p>从北斗七星出发，沿着四季的星图，看看望远镜里的星云和星系。</p>
+    <span>探索四季星空 <Icon name="arrow" /></span>
+  </a>
+</aside>

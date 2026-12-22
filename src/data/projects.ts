@@ -3,6 +3,8 @@ import type { Project } from "../types.js";
 export const PROJECTS: Project[] = [
   {
     id: "anidiagram",
+    demo: "https://coolbat.github.io/anidiagram/gallery/",
+    homeCover: "/home/diagram.svg",
     title: "AniDiagram",
     description: "将自然语言转化为动态图解，让复杂架构与流程清晰可见。",
     link: "https://github.com/coolbat/anidiagram",
@@ -14,6 +16,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "herocards",
+    demo: "https://coolbat.github.io/herocards/",
     title: "HeroCards",
     description: "以浮雕、金线与实时光影，呈现历史人物和幻想英雄的收藏卡。",
     link: "https://github.com/coolbat/herocards",
@@ -25,6 +28,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "phrase-sketch",
+    homeCover: "/home/ink.svg",
     title: "PhraseSketch",
     description: "理解一句话的含义，生成风格化插画与可分享的视觉卡片。",
     link: "https://github.com/coolbat/PhraseSketch",
@@ -37,6 +41,8 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "awesome-dsh-plugins",
+    demo: "https://dshplugin.net/",
+    homeCover: "/home/plugins.svg",
     title: "Awesome DSH Plugins",
     description: "收录 DeepSeek Harness 插件，提供双语检索与可追溯的审查记录。",
     link: "https://github.com/coolbat/awesome-dsh-plugins",
