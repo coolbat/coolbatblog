@@ -492,6 +492,8 @@ x-growth {
   & .place {
     font: 800 1.55em var(--numbers);
     color: var(--accent);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
   }
   & .meter {
     border-radius: 100px;
@@ -823,6 +825,9 @@ x-growth {
     & .curve svg {
       margin: 1.6em 0;
     }
+    & #p3 h2 span {
+      display: block;
+    }
     & .moments a {
       grid-template-columns: 2.3em auto 1fr;
       gap: 0.35em;
@@ -849,7 +854,7 @@ x-growth {
       font-size: 14px;
     }
     & .board li {
-      grid-template-columns: 1.5em 1fr;
+      grid-template-columns: minmax(1.7em, max-content) minmax(0, 1fr);
       gap: 0.35em 0.65em;
       align-items: baseline;
       padding: 1em 0;
